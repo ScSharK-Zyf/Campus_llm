@@ -144,8 +144,14 @@ def main():
     social = gen_social(rng, users)
     inter = gen_interactions(rng, users, items, social)
     texts = gen_texts(rng)
+    # D4 情境特征与 D1 逐条对齐:
+    #   is_evening = 是否晚间(18:00 及以后), is_weekend = 是否真实日历周末(周六/周日)
+    # 修正历史问题: 原实现把 hour>=18 写进 is_weekend, 与字段名/任务书"是否晚间"不符。
     ctx = [{"user_id": r["user_id"], "item_id": r["item_id"], "hour": r["hour"],
-            "device": r["device"], "is_weekend": int(r["hour"] >= 18)} for r in inter]
+            "device": r["device"],
+            "is_evening": int(r["hour"] >= 18),
+            "is_weekend": int(datetime.strptime(r["ts"], "%Y-%m-%d %H:%M:%S").weekday() >= 5)}
+           for r in inter]
     write_csv(f"{a.out}/users.csv", users)
     write_csv(f"{a.out}/items.csv", items)
     write_csv(f"{a.out}/social.csv", social)
