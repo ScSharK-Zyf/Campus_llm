@@ -39,14 +39,35 @@ def train_test_split(rows, test_ratio=0.2, seed=42):
     return [rows[i] for i in idx[:cut]], [rows[i] for i in idx[cut:]]
 
 
-def build_text_matrix(texts):
-    """词袋 + 二元特征, 返回 X, y, vocab。"""
-    vocab = {w: i for i, w in enumerate(
-        sorted({c for t in texts for c in t["text"]}))}
+def build_text_matrix(texts, use_bigram=True):
+    """字符词袋 + 二元(2-gram)特征, 返回 X, y, vocab, labels。
+
+    特征约定(修正注释与实现不一致的问题):
+      - 1-gram: 文本中每个汉字/字符的出现次数(词袋计数);
+      - 2-gram: 相邻两个字符组成二元组, 出现记 1(二元特征, 不做计数);
+      - use_bigram=False 时退化为纯字符词袋(与基线实现一致), 便于对照实验。
+    """
+    vocab_tokens = []
+    for t in texts:
+        s = t["text"]
+        for c in s:
+            if c not in vocab_tokens:
+                vocab_tokens.append(c)
+        if use_bigram:
+            for k in range(len(s) - 1):
+                bg = s[k:k + 2]
+                if bg not in vocab_tokens:
+                    vocab_tokens.append(bg)
+    vocab_tokens = sorted(vocab_tokens)
+    vocab = {tok: i for i, tok in enumerate(vocab_tokens)}
     X = np.zeros((len(texts), len(vocab)), dtype=np.float32)
     for i, t in enumerate(texts):
-        for c in t["text"]:
+        s = t["text"]
+        for c in s:
             X[i, vocab[c]] += 1.0
+        if use_bigram:
+            for k in range(len(s) - 1):
+                X[i, vocab[s[k:k + 2]]] = 1.0
     labels = sorted({t["label"] for t in texts})
     y = np.array([labels.index(t["label"]) for t in texts])
     return X, y, vocab, labels
