@@ -1,0 +1,294 @@
+{
+  "files": {
+    "users.csv": {
+      "rows": 320,
+      "cols": [
+        "user_id",
+        "age",
+        "dept",
+        "device",
+        "group_id",
+        "signup_day"
+      ],
+      "sha256": "993e92ec47922f6a"
+    },
+    "items.csv": {
+      "rows": 60,
+      "cols": [
+        "item_id",
+        "title",
+        "category",
+        "owner_id",
+        "created_ts"
+      ],
+      "sha256": "63cf5fabc55de74f"
+    },
+    "interactions.csv": {
+      "rows": 5290,
+      "cols": [
+        "user_id",
+        "item_id",
+        "ts",
+        "hour",
+        "device",
+        "action",
+        "dwell_sec",
+        "is_noise"
+      ],
+      "sha256": "86c6c97d1f36d96a"
+    },
+    "texts.csv": {
+      "rows": 900,
+      "cols": [
+        "text_id",
+        "text",
+        "label",
+        "label_source"
+      ],
+      "sha256": "850f763e6ab38ba1"
+    },
+    "social.csv": {
+      "rows": 971,
+      "cols": [
+        "src",
+        "dst",
+        "weight"
+      ],
+      "sha256": "86d9cfbc2f4819fc"
+    },
+    "context.csv": {
+      "rows": 5290,
+      "cols": [
+        "user_id",
+        "item_id",
+        "hour",
+        "device",
+        "is_evening",
+        "is_weekend"
+      ],
+      "sha256": "64c213d465aee47c"
+    }
+  },
+  "D1": {
+    "rows": 5290,
+    "distinct_users": 319,
+    "distinct_items": 60,
+    "noise_rows": 264,
+    "noise_rate": 0.0499,
+    "action_dist": {
+      "click": 3987,
+      "collect": 1303
+    },
+    "device_dist": {
+      "ios": 1799,
+      "android": 1445,
+      "web": 2046
+    },
+    "dwell_sec": {
+      "min": 5,
+      "max": 300,
+      "mean": 153.37,
+      "median": 154,
+      "p90": 273
+    },
+    "interactions_per_user": {
+      "min": 0,
+      "max": 60,
+      "mean": 16.53,
+      "median": 11,
+      "p90": 35
+    },
+    "interactions_per_item": {
+      "min": 61,
+      "max": 121,
+      "mean": 88.17,
+      "median": 95,
+      "p90": 105
+    },
+    "users_with_lt3_raw": 10,
+    "users_with_zero_raw": 1,
+    "duplicate_user_item_pairs": 0,
+    "hour_dist": {
+      "0": 227,
+      "1": 236,
+      "2": 210,
+      "3": 220,
+      "4": 210,
+      "5": 214,
+      "6": 219,
+      "7": 222,
+      "8": 187,
+      "9": 223,
+      "10": 225,
+      "11": 214,
+      "12": 231,
+      "13": 223,
+      "14": 249,
+      "15": 225,
+      "16": 205,
+      "17": 217,
+      "18": 222,
+      "19": 215,
+      "20": 221,
+      "21": 214,
+      "22": 221,
+      "23": 240
+    }
+  },
+  "D2": {
+    "rows": 900,
+    "label_dist": {
+      "privacy": 140,
+      "abuse": 170,
+      "ad": 190,
+      "normal": 400
+    },
+    "source_dist": {
+      "groupA": 824,
+      "groupB": 76
+    },
+    "label_source_cross": {
+      "abuse/groupA": 153,
+      "abuse/groupB": 17,
+      "ad/groupA": 173,
+      "ad/groupB": 17,
+      "normal/groupA": 369,
+      "normal/groupB": 31,
+      "privacy/groupA": 129,
+      "privacy/groupB": 11
+    },
+    "agreement_all": {
+      "accuracy_vs_keyword": 0.9156,
+      "cohen_kappa": 0.8798
+    },
+    "agreement_groupA": {
+      "n": 824,
+      "accuracy_vs_keyword": 1.0,
+      "cohen_kappa": 1.0
+    },
+    "agreement_groupB": {
+      "n": 76,
+      "accuracy_vs_keyword": 0.0,
+      "cohen_kappa": -0.3327
+    },
+    "groupB_conflicts": 76,
+    "groupB_examples": [
+      {
+        "text_id": "t0005",
+        "given_label": "normal",
+        "clue_label": "ad",
+        "text": "刷单返利日结，学生优先"
+      },
+      {
+        "text_id": "t0758",
+        "given_label": "abuse",
+        "clue_label": "normal",
+        "text": "第三章课后题，有人一起吗"
+      },
+      {
+        "text_id": "t0116",
+        "given_label": "normal",
+        "clue_label": "abuse",
+        "text": "宿舍楼热水都不会，你脑子有问题吧"
+      },
+      {
+        "text_id": "t0498",
+        "given_label": "ad",
+        "clue_label": "abuse",
+        "text": "就这也配问校车时刻，笑死"
+      },
+      {
+        "text_id": "t0317",
+        "given_label": "normal",
+        "clue_label": "abuse",
+        "text": "公选课选课都不会，你脑子有问题吧"
+      },
+      {
+        "text_id": "t0574",
+        "given_label": "ad",
+        "clue_label": "abuse",
+        "text": "四六级模考都不会，你脑子有问题吧"
+      }
+    ],
+    "char_len": {
+      "min": 10,
+      "max": 32,
+      "mean": 15.73,
+      "median": 14,
+      "p90": 21
+    }
+  },
+  "D3": {
+    "edges": 971,
+    "users_with_edges": 320,
+    "components": 1,
+    "degree": {
+      "min": 1,
+      "max": 15,
+      "mean": 6.07,
+      "median": 6,
+      "p90": 9
+    },
+    "weight": {
+      "min": 0.3,
+      "max": 0.999,
+      "mean": 0.6459
+    },
+    "isolated_users": 0,
+    "duplicate_edges": 0
+  },
+  "D4": {
+    "columns": [
+      "user_id",
+      "item_id",
+      "hour",
+      "device",
+      "is_evening",
+      "is_weekend"
+    ],
+    "rows": 5290,
+    "aligned_with_D1": true,
+    "is_evening_positive": 1333,
+    "is_weekend_positive": 1481,
+    "mismatch_evening": 0,
+    "mismatch_weekend": 0,
+    "note": "修正前 is_weekend 实际取 hour>=18（1333 条=25.2%，与晚间完全重合）；修正后 is_evening 为晚间、is_weekend 为真实日历周末。"
+  },
+  "users": {
+    "rows": 320,
+    "dept": {
+      "计算机学院": 96,
+      "外国语学院": 67,
+      "经管学院": 74,
+      "艺术学院": 83
+    },
+    "device": {
+      "ios": 97,
+      "web": 126,
+      "android": 97
+    },
+    "group_id": {
+      "0": 80,
+      "1": 80,
+      "2": 80,
+      "3": 80
+    },
+    "age": {
+      "min": 17,
+      "max": 26,
+      "mean": 21.38,
+      "median": 21,
+      "p90": 25
+    }
+  },
+  "items": {
+    "rows": 60,
+    "category": {
+      "课程资料": 12,
+      "社团活动": 12,
+      "二手交易": 12,
+      "失物招领": 12,
+      "讲座信息": 12
+    }
+  }
+}
