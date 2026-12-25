@@ -21,24 +21,38 @@ def _onehot(y, n_cls):
 class LogisticRegression:
     """多分类逻辑回归(softmax)。
 
-    损失 = 交叉熵 + 0.5 * l2 * ||w||^2, 用全批量梯度下降优化。
+    目标函数: 平均交叉熵 + 0.5 * l2 * ||w||^2（全批量梯度下降）。
+    修正记录(I-12): 原实现权重梯度用求和尺度(X.T @ err)、偏置梯度却用均值尺度(err.mean)，
+    两处尺度不一致（注释写的是交叉熵损失，但未说明尺度）。现统一为"平均交叉熵"尺度：
+        grad_w = X.T @ (P - Y) / n + l2 * w
+        grad_b = (P - Y).mean(axis=0)
+    并在 loss_history_ 中记录每个 epoch 的目标函数值，供收敛曲线使用。
     """
 
     def __init__(self, lr=0.5, epochs=400, l2=0.01):
         self.lr, self.epochs, self.l2 = lr, epochs, l2
 
+    def _loss(self, X, Y, y):
+        P = _softmax(X @ self.w_ + self.b_)
+        ce = -np.log(np.clip(P[np.arange(len(y)), y], 1e-12, 1.0)).mean()
+        return float(ce + 0.5 * self.l2 * np.sum(self.w_ ** 2))
+
     def fit(self, X, y):
+        X = np.asarray(X, dtype=np.float64)
+        y = np.asarray(y)
         self.n_cls_ = int(y.max()) + 1
         n, d = X.shape
         self.w_ = np.zeros((d, self.n_cls_))
         self.b_ = np.zeros(self.n_cls_)
         Y = _onehot(y, self.n_cls_)
+        self.loss_history_ = []
         for _ in range(self.epochs):
+            self.loss_history_.append(self._loss(X, Y, y))
             P = _softmax(X @ self.w_ + self.b_)
-            err = P - Y
-            # 权重衰减项保证参数不会无限增长
+            err = (P - Y) / n
             self.w_ -= self.lr * (X.T @ err + self.l2 * self.w_)
-            self.b_ -= self.lr * err.mean(axis=0)
+            self.b_ -= self.lr * err.sum(axis=0)
+        self.loss_history_.append(self._loss(X, Y, y))
         return self
 
     def predict(self, X):
