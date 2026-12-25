@@ -1,0 +1,513 @@
+{
+  "meta": {
+    "data": "data/texts.csv",
+    "n_total": 900,
+    "n_train": 675,
+    "n_test": 225,
+    "split_seed": 7,
+    "cv_seed": 7,
+    "cv_folds": 5,
+    "labels": [
+      "abuse",
+      "ad",
+      "normal",
+      "privacy"
+    ],
+    "feature": "char 1-gram(count) + 2-gram(binary), use_bigram=True",
+    "n_features": 453,
+    "old_n_features": 153,
+    "grid": {
+      "lr": [
+        0.1,
+        0.3,
+        0.5,
+        1.0
+      ],
+      "l2": [
+        0.0001,
+        0.001,
+        0.01,
+        0.1
+      ],
+      "epochs": 400
+    },
+    "protocol": "选参只看训练集5折CV(Macro-F1均值±标准差)，测试集只报告不参与挑参",
+    "elapsed_sec": 9.01
+  },
+  "rows": [
+    {
+      "model": "logreg",
+      "lr": 0.1,
+      "l2": 0.0001,
+      "epochs": 400,
+      "cv_macro_f1_mean": 0.9072,
+      "cv_macro_f1_std": 0.0405,
+      "cv_folds": [
+        0.8308,
+        0.9279,
+        0.901,
+        0.9408,
+        0.9353
+      ],
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999,
+      "final_loss": 0.29705,
+      "sec": 0.51
+    },
+    {
+      "model": "logreg",
+      "lr": 0.1,
+      "l2": 0.001,
+      "epochs": 400,
+      "cv_macro_f1_mean": 0.9072,
+      "cv_macro_f1_std": 0.0405,
+      "cv_folds": [
+        0.8308,
+        0.9279,
+        0.901,
+        0.9408,
+        0.9353
+      ],
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999,
+      "final_loss": 0.3024,
+      "sec": 0.51
+    },
+    {
+      "model": "logreg",
+      "lr": 0.1,
+      "l2": 0.01,
+      "epochs": 400,
+      "cv_macro_f1_mean": 0.9115,
+      "cv_macro_f1_std": 0.0326,
+      "cv_folds": [
+        0.8524,
+        0.9279,
+        0.901,
+        0.9408,
+        0.9353
+      ],
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999,
+      "final_loss": 0.34739,
+      "sec": 0.52
+    },
+    {
+      "model": "logreg",
+      "lr": 0.1,
+      "l2": 0.1,
+      "epochs": 400,
+      "cv_macro_f1_mean": 0.9115,
+      "cv_macro_f1_std": 0.0326,
+      "cv_folds": [
+        0.8524,
+        0.9279,
+        0.901,
+        0.9408,
+        0.9353
+      ],
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999,
+      "final_loss": 0.56247,
+      "sec": 0.5
+    },
+    {
+      "model": "logreg",
+      "lr": 0.3,
+      "l2": 0.0001,
+      "epochs": 400,
+      "cv_macro_f1_mean": 0.9083,
+      "cv_macro_f1_std": 0.0384,
+      "cv_folds": [
+        0.8365,
+        0.9279,
+        0.901,
+        0.9408,
+        0.9353
+      ],
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999,
+      "final_loss": 0.27788,
+      "sec": 0.5
+    },
+    {
+      "model": "logreg",
+      "lr": 0.3,
+      "l2": 0.001,
+      "epochs": 400,
+      "cv_macro_f1_mean": 0.9072,
+      "cv_macro_f1_std": 0.0405,
+      "cv_folds": [
+        0.8308,
+        0.9279,
+        0.901,
+        0.9408,
+        0.9353
+      ],
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999,
+      "final_loss": 0.28627,
+      "sec": 0.53
+    },
+    {
+      "model": "logreg",
+      "lr": 0.3,
+      "l2": 0.01,
+      "epochs": 400,
+      "cv_macro_f1_mean": 0.9072,
+      "cv_macro_f1_std": 0.0405,
+      "cv_folds": [
+        0.8308,
+        0.9279,
+        0.901,
+        0.9408,
+        0.9353
+      ],
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999,
+      "final_loss": 0.34304,
+      "sec": 0.51
+    },
+    {
+      "model": "logreg",
+      "lr": 0.3,
+      "l2": 0.1,
+      "epochs": 400,
+      "cv_macro_f1_mean": 0.9115,
+      "cv_macro_f1_std": 0.0326,
+      "cv_folds": [
+        0.8524,
+        0.9279,
+        0.901,
+        0.9408,
+        0.9353
+      ],
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999,
+      "final_loss": 0.55937,
+      "sec": 0.5
+    },
+    {
+      "model": "logreg",
+      "lr": 0.5,
+      "l2": 0.0001,
+      "epochs": 400,
+      "cv_macro_f1_mean": 0.9083,
+      "cv_macro_f1_std": 0.0384,
+      "cv_folds": [
+        0.8365,
+        0.9279,
+        0.901,
+        0.9408,
+        0.9353
+      ],
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999,
+      "final_loss": 0.26734,
+      "sec": 0.5
+    },
+    {
+      "model": "logreg",
+      "lr": 0.5,
+      "l2": 0.001,
+      "epochs": 400,
+      "cv_macro_f1_mean": 0.9083,
+      "cv_macro_f1_std": 0.0384,
+      "cv_folds": [
+        0.8365,
+        0.9279,
+        0.901,
+        0.9408,
+        0.9353
+      ],
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999,
+      "final_loss": 0.27863,
+      "sec": 0.52
+    },
+    {
+      "model": "logreg",
+      "lr": 0.5,
+      "l2": 0.01,
+      "epochs": 400,
+      "cv_macro_f1_mean": 0.9072,
+      "cv_macro_f1_std": 0.0405,
+      "cv_folds": [
+        0.8308,
+        0.9279,
+        0.901,
+        0.9408,
+        0.9353
+      ],
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999,
+      "final_loss": 0.34209,
+      "sec": 0.5
+    },
+    {
+      "model": "logreg",
+      "lr": 0.5,
+      "l2": 0.1,
+      "epochs": 400,
+      "cv_macro_f1_mean": 0.9115,
+      "cv_macro_f1_std": 0.0326,
+      "cv_folds": [
+        0.8524,
+        0.9279,
+        0.901,
+        0.9408,
+        0.9353
+      ],
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999,
+      "final_loss": 0.55919,
+      "sec": 0.5
+    },
+    {
+      "model": "logreg",
+      "lr": 1.0,
+      "l2": 0.0001,
+      "epochs": 400,
+      "cv_macro_f1_mean": 0.9017,
+      "cv_macro_f1_std": 0.0375,
+      "cv_folds": [
+        0.8293,
+        0.9279,
+        0.901,
+        0.9257,
+        0.9247
+      ],
+      "test_accuracy": 0.9067,
+      "test_macro_f1": 0.8951,
+      "final_loss": 0.25205,
+      "sec": 0.51
+    },
+    {
+      "model": "logreg",
+      "lr": 1.0,
+      "l2": 0.001,
+      "epochs": 400,
+      "cv_macro_f1_mean": 0.9072,
+      "cv_macro_f1_std": 0.0405,
+      "cv_folds": [
+        0.8308,
+        0.9279,
+        0.901,
+        0.9408,
+        0.9353
+      ],
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999,
+      "final_loss": 0.26987,
+      "sec": 0.53
+    },
+    {
+      "model": "logreg",
+      "lr": 1.0,
+      "l2": 0.01,
+      "epochs": 400,
+      "cv_macro_f1_mean": 0.9072,
+      "cv_macro_f1_std": 0.0405,
+      "cv_folds": [
+        0.8308,
+        0.9279,
+        0.901,
+        0.9408,
+        0.9353
+      ],
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999,
+      "final_loss": 0.34128,
+      "sec": 0.5
+    },
+    {
+      "model": "logreg",
+      "lr": 1.0,
+      "l2": 0.1,
+      "epochs": 400,
+      "cv_macro_f1_mean": 0.9115,
+      "cv_macro_f1_std": 0.0326,
+      "cv_folds": [
+        0.8524,
+        0.9279,
+        0.901,
+        0.9408,
+        0.9353
+      ],
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999,
+      "final_loss": 0.55917,
+      "sec": 0.5
+    }
+  ],
+  "selection": {
+    "rule": "1-SE 规则：CV均值 ≥ (最优CV均值 − 最优CV标准差)；在候选内优先更强正则(l2 更大)、更小学习率(更稳)",
+    "best_cv": {
+      "lr": 0.1,
+      "l2": 0.01,
+      "cv_macro_f1_mean": 0.9115,
+      "cv_macro_f1_std": 0.0326,
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999
+    },
+    "one_se_threshold": 0.8789,
+    "one_se_candidates": [
+      {
+        "lr": 0.1,
+        "l2": 0.0001,
+        "cv_macro_f1_mean": 0.9072
+      },
+      {
+        "lr": 0.1,
+        "l2": 0.001,
+        "cv_macro_f1_mean": 0.9072
+      },
+      {
+        "lr": 0.1,
+        "l2": 0.01,
+        "cv_macro_f1_mean": 0.9115
+      },
+      {
+        "lr": 0.1,
+        "l2": 0.1,
+        "cv_macro_f1_mean": 0.9115
+      },
+      {
+        "lr": 0.3,
+        "l2": 0.0001,
+        "cv_macro_f1_mean": 0.9083
+      },
+      {
+        "lr": 0.3,
+        "l2": 0.001,
+        "cv_macro_f1_mean": 0.9072
+      },
+      {
+        "lr": 0.3,
+        "l2": 0.01,
+        "cv_macro_f1_mean": 0.9072
+      },
+      {
+        "lr": 0.3,
+        "l2": 0.1,
+        "cv_macro_f1_mean": 0.9115
+      },
+      {
+        "lr": 0.5,
+        "l2": 0.0001,
+        "cv_macro_f1_mean": 0.9083
+      },
+      {
+        "lr": 0.5,
+        "l2": 0.001,
+        "cv_macro_f1_mean": 0.9083
+      },
+      {
+        "lr": 0.5,
+        "l2": 0.01,
+        "cv_macro_f1_mean": 0.9072
+      },
+      {
+        "lr": 0.5,
+        "l2": 0.1,
+        "cv_macro_f1_mean": 0.9115
+      },
+      {
+        "lr": 1.0,
+        "l2": 0.0001,
+        "cv_macro_f1_mean": 0.9017
+      },
+      {
+        "lr": 1.0,
+        "l2": 0.001,
+        "cv_macro_f1_mean": 0.9072
+      },
+      {
+        "lr": 1.0,
+        "l2": 0.01,
+        "cv_macro_f1_mean": 0.9072
+      },
+      {
+        "lr": 1.0,
+        "l2": 0.1,
+        "cv_macro_f1_mean": 0.9115
+      }
+    ],
+    "chosen": {
+      "lr": 0.1,
+      "l2": 0.1,
+      "cv_macro_f1_mean": 0.9115,
+      "cv_macro_f1_std": 0.0326,
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.8999
+    },
+    "chosen_test": {
+      "accuracy": 0.9111,
+      "macro_f1": 0.8999
+    },
+    "best_test_in_grid": {
+      "lr": 0.1,
+      "l2": 0.0001,
+      "cv_macro_f1_mean": 0.9072,
+      "cv_macro_f1_std": 0.0405,
+      "accuracy": 0.9111,
+      "macro_f1": 0.8999
+    }
+  },
+  "comparison_default": [
+    {
+      "model": "knn",
+      "k": 5,
+      "accuracy": 0.9067,
+      "macro_f1": 0.8951,
+      "sec": 0.1
+    },
+    {
+      "model": "nb",
+      "accuracy": 0.9111,
+      "macro_f1": 0.8999,
+      "sec": 0.04
+    },
+    {
+      "model": "tree",
+      "max_depth": 6,
+      "accuracy": 0.9067,
+      "macro_f1": 0.893,
+      "sec": 0.16
+    }
+  ],
+  "feature_ablation": {
+    "logreg_chosen": {
+      "bigram_features": {
+        "n_features": 453,
+        "accuracy": 0.9111,
+        "macro_f1": 0.8999
+      },
+      "unigram_only": {
+        "n_features": 153,
+        "accuracy": 0.9111,
+        "macro_f1": 0.8999
+      }
+    },
+    "nb": {
+      "bigram_features": {
+        "n_features": 453,
+        "accuracy": 0.9111,
+        "macro_f1": 0.8999
+      },
+      "unigram_only": {
+        "n_features": 153,
+        "accuracy": 0.9111,
+        "macro_f1": 0.8999
+      }
+    }
+  },
+  "noise_analysis": {
+    "test_errors": 20,
+    "test_errors_by_source": {
+      "groupB": 20
+    },
+    "test_groupB_rows": 20,
+    "test_accuracy_excluding_groupB": 1.0
+  }
+}
