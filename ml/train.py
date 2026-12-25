@@ -34,14 +34,22 @@ def _md(name, lines):
 
 
 def metrics(y, p):
-    acc = float((y == p).mean())
+    """分类指标: Accuracy 与 Macro-F1。
+
+    修正记录(I-08): 基线只在真实标签 y 出现的类别上求平均;
+    当预测结果出现 y 中未出现的类别时会漏类。现按 y 与 p 的并集逐类计算后取宏平均。
+    """
+    y = np.asarray(y)
+    p = np.asarray(p)
+    acc = float((y == p).mean()) if len(y) else 0.0
+    classes = sorted(set(y.tolist()) | set(p.tolist()))
     f1s = []
-    for c in set(y):
+    for c in classes:
         tp = int(((y == c) & (p == c)).sum())
         fp = int(((y != c) & (p == c)).sum())
         fn = int(((y == c) & (p != c)).sum())
-        f1s.append(2 * tp / (2 * tp + fp + fn) if tp else 0.0)
-    return {"accuracy": round(acc, 4), "macro_f1": round(float(np.mean(f1s)), 4)}
+        f1s.append(2 * tp / (2 * tp + fp + fn) if (2 * tp + fp + fn) else 0.0)
+    return {"accuracy": round(acc, 4), "macro_f1": round(float(np.mean(f1s)) if f1s else 0.0, 4)}
 
 
 def run_supervised(d):
