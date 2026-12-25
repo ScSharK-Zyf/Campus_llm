@@ -46,5 +46,29 @@ class TestMetrics(unittest.TestCase):
         self.assertAlmostEqual(out["accuracy"], 0.5, places=4)
 
 
+class TestKMeans(unittest.TestCase):
+    def test_kmeans_detail_consistency(self):
+        rng = np.random.default_rng(2)
+        X = np.vstack([rng.normal(0, 0.3, (10, 2)), rng.normal(2, 0.3, (10, 2))])
+        a = CL.kmeans_detail(X, 2, seeds=(42, 43), iters=50)
+        b = CL.kmeans_detail(X, 2, seeds=(42, 43), iters=50)
+        self.assertEqual(a["best"]["inertia"], b["best"]["inertia"])
+        for r in a["restarts"]:
+            self.assertEqual(r["n_iter"], len(r["iterations"]))
+            self.assertEqual(r["inertia"], r["iterations"][-1])
+        self.assertLessEqual(a["best"]["inertia"], min(r["inertia"] for r in a["restarts"]))
+        self.assertGreater(CL.silhouette(X, a["best"]["labels"]), 0.5)
+
+    def test_choose_k_returns_one_entry_per_k(self):
+        rng = np.random.default_rng(3)
+        X = rng.normal(size=(20, 3))
+        res = CL.choose_k(X, ks=(2, 3), seed=42, n_init=2)
+        self.assertEqual([k for k, _, _ in res], [2, 3])
+        for k, s, inertia in res:
+            self.assertEqual(k, int(k))
+            self.assertTrue(-1.0 <= s <= 1.0)
+            self.assertGreater(inertia, 0)
+
+
 if __name__ == "__main__":
     unittest.main()
