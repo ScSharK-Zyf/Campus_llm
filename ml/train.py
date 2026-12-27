@@ -155,16 +155,24 @@ def run_llm(d):
     y = np.array([t["label"] for t in texts])
     p = np.array([r["label"] for r in preds])
     mt = metrics(y, p)
-    ev_ok = sum(1 for t, r in zip(texts, preds)
-                if r["evidence"] and r["evidence"] in t["text"])
+    # 新口径: normal 应为空证据; 有害类应为原文子串且覆盖该类触发词
+    ev_valid = sum(1 for t, r in zip(texts, preds)
+                   if llm_client.evidence_is_valid(t["text"], r["label"], r["evidence"]))
+    ev_legacy = sum(1 for t, r in zip(texts, preds)
+                    if r["evidence"] and r["evidence"] in t["text"])
+    degraded = sum(1 for r in preds if r.get("degraded"))
     out = {"backend": cli.backend, "model": cli.model, **mt,
-           "evidence_in_text": f"{ev_ok}/{len(texts)}",
+           "evidence_valid": f"{ev_valid}/{len(texts)}",
+           "evidence_nonempty_in_text_legacy": f"{ev_legacy}/{len(texts)}",
+           "degraded_calls": degraded,
            "sec": round(time.time() - t0, 1)}
     _dump("llm", out)
-    _md("llm", ["# 大模型审核模块基线", "",
+    _md("llm", ["# 大模型审核模块（改造后，mock 后端）", "",
                 f"- 后端: {cli.backend} / 模型: {cli.model}",
                 f"- Accuracy: {mt['accuracy']}, Macro-F1: {mt['macro_f1']}",
-                f"- 证据片段可在原文中回溯: {ev_ok}/{len(texts)}",
+                f"- 证据合法（normal 为空；有害类为原文子串且覆盖触发词）: {ev_valid}/{len(texts)}",
+                f"- 旧口径（仅非空且在原文中，normal 不计）: {ev_legacy}/{len(texts)}",
+                f"- 降级调用次数: {degraded}（本地 mock 预期为 0）",
                 f"- 200 条耗时: {out['sec']}s"])
 
 
