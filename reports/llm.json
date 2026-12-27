@@ -1,8 +1,10 @@
 {
   "backend": "mock",
-  "model": "Qwen2.5-7B-Instruct",
-  "accuracy": 0.825,
-  "macro_f1": 0.8091,
-  "evidence_in_text": "96/200",
+  "model": "mock-rule-v1",
+  "accuracy": 0.92,
+  "macro_f1": 0.9147,
+  "evidence_valid": "200/200",
+  "evidence_nonempty_in_text_legacy": "114/200",
+  "degraded_calls": 0,
   "sec": 0.0
 }

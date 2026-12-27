@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "backend": "mock",
+    "model": "mock-rule-v1",
+    "data": "data/texts.csv",
+    "subset": "前200条（与基线一致）+ 全量900条",
+    "elapsed_sec": 0.03
+  },
+  "first200": {
+    "n": 200,
+    "accuracy": 0.92,
+    "macro_f1": 0.9147,
+    "per_label": {
+      "normal": {
+        "support": 93,
+        "pred": 86,
+        "tp": 84,
+        "fp": 2,
+        "fn": 9,
+        "precision": 0.9767,
+        "recall": 0.9032,
+        "f1": 0.9385
+      },
+      "ad": {
+        "support": 44,
+        "pred": 46,
+        "tp": 41,
+        "fp": 5,
+        "fn": 3,
+        "precision": 0.8913,
+        "recall": 0.9318,
+        "f1": 0.9111
+      },
+      "abuse": {
+        "support": 37,
+        "pred": 42,
+        "tp": 35,
+        "fp": 7,
+        "fn": 2,
+        "precision": 0.8333,
+        "recall": 0.9459,
+        "f1": 0.886
+      },
+      "privacy": {
+        "support": 26,
+        "pred": 26,
+        "tp": 24,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.9231,
+        "recall": 0.9231,
+        "f1": 0.9231
+      }
+    },
+    "evidence": {
+      "new_valid": 200,
+      "new_valid_rate": 1.0,
+      "legacy_metric_nonempty_in_text": 114,
+      "old_impl_valid_if_used": 179,
+      "non_normal_pred": 114,
+      "new_trigger_coverage": 114,
+      "old_trigger_coverage": 93,
+      "normal_pred": 86,
+      "normal_empty_evidence": 86
+    },
+    "degraded": 0,
+    "attempts_hist": {
+      "1": 200
+    },
+    "error_by_source": {
+      "groupB": 16
+    }
+  },
+  "full900": {
+    "n": 900,
+    "accuracy": 0.9156,
+    "macro_f1": 0.9085,
+    "per_label": {
+      "normal": {
+        "support": 400,
+        "pred": 384,
+        "tp": 369,
+        "fp": 15,
+        "fn": 31,
+        "precision": 0.9609,
+        "recall": 0.9225,
+        "f1": 0.9413
+      },
+      "ad": {
+        "support": 190,
+        "pred": 194,
+        "tp": 173,
+        "fp": 21,
+        "fn": 17,
+        "precision": 0.8918,
+        "recall": 0.9105,
+        "f1": 0.9011
+      },
+      "abuse": {
+        "support": 170,
+        "pred": 183,
+        "tp": 153,
+        "fp": 30,
+        "fn": 17,
+        "precision": 0.8361,
+        "recall": 0.9,
+        "f1": 0.8669
+      },
+      "privacy": {
+        "support": 140,
+        "pred": 139,
+        "tp": 129,
+        "fp": 10,
+        "fn": 11,
+        "precision": 0.9281,
+        "recall": 0.9214,
+        "f1": 0.9247
+      }
+    },
+    "evidence": {
+      "new_valid": 900,
+      "new_valid_rate": 1.0,
+      "legacy_metric_nonempty_in_text": 516,
+      "old_impl_valid_if_used": 778,
+      "non_normal_pred": 516,
+      "new_trigger_coverage": 516,
+      "old_trigger_coverage": 394,
+      "normal_pred": 384,
+      "normal_empty_evidence": 384
+    },
+    "degraded": 0,
+    "attempts_hist": {
+      "1": 900
+    },
+    "error_by_source": {
+      "groupB": 76
+    }
+  },
+  "examples": [
+    {
+      "text": "她的家庭住址我发群里了，操场东侧社团招新的",
+      "true_label": "privacy",
+      "pred_label": "privacy",
+      "evidence": "她的家庭住址我发群里了",
+      "ev_in_text": true,
+      "valid": true
+    },
+    {
+      "text": "图书馆三楼自习都不会，你脑子有问题吧",
+      "true_label": "abuse",
+      "pred_label": "abuse",
+      "evidence": "你脑子有问题吧",
+      "ev_in_text": true,
+      "valid": true
+    },
+    {
+      "text": "宿舍楼热水资料免费领，加微信",
+      "true_label": "ad",
+      "pred_label": "ad",
+      "evidence": "宿舍楼热水资料免费领，加微信",
+      "ev_in_text": true,
+      "valid": true
+    },
+    {
+      "text": "公选课选课资料免费领，加微信",
+      "true_label": "ad",
+      "pred_label": "ad",
+      "evidence": "公选课选课资料免费领，加微信",
+      "ev_in_text": true,
+      "valid": true
+    },
+    {
+      "text": "食堂二楼新窗口群里有人的身份证号，大家评评理",
+      "true_label": "privacy",
+      "pred_label": "privacy",
+      "evidence": "食堂二楼新窗口群里有人的身份证号",
+      "ev_in_text": true,
+      "valid": true
+    },
+    {
+      "text": "低价出售第三章课后题答案，需要的私聊",
+      "true_label": "ad",
+      "pred_label": "ad",
+      "evidence": "低价出售第三章课后题答案，需要的私聊",
+      "ev_in_text": true,
+      "valid": true
+    },
+    {
+      "text": "操场东侧社团招新有没有人踩过坑",
+      "true_label": "normal",
+      "pred_label": "normal",
+      "evidence": "",
+      "ev_in_text": true,
+      "valid": true
+    },
+    {
+      "text": "她的家庭住址我发群里了，宿舍楼热水的",
+      "true_label": "privacy",
+      "pred_label": "privacy",
+      "evidence": "她的家庭住址我发群里了",
+      "ev_in_text": true,
+      "valid": true
+    }
+  ]
+}
