@@ -71,18 +71,42 @@ class SocialMF:
     目标: min ||R - P Q^T||^2 + lam*(||P||^2+||Q||^2)
            + alpha * sum_ij W_ij * ||P_i - P_j||^2
     其中 W 为社交关系矩阵, alpha 控制社交正则强度。
+
+    修正记录(I-02):
+      原实现用 `P[i] += lr * alpha * diff` (diff = Σ_j W_ij (P_i - P_j))，
+      把 P_i 推离邻居, 与注释“让关系紧密的用户向量彼此靠近”相反；
+      且 D[i]=Σ_j W_ij 算出后未使用。现修正为梯度下降方向并做度归一化：
+          P_i -= lr * alpha * diff / (D_i + eps)
+      即按邻居平均差异收缩。为复现基线现象，可通过 social_mode="legacy" 打开旧实现
+      （仅用于实验对照，正常调用默认 "correct"）。
+
+    冷启动改进:
+      训练集交互数 < cold_threshold 的用户, 其 P_i 几乎没被数据更新。
+      评分阶段用邻居平均向量做混合:
+          P_eff_i = (1 - cold_blend) * P_i + cold_blend * Σ_j W_ij P_j / D_i
+      仅对冷启动用户生效; cold_blend=0 表示不做混合(纯修正版)。
     """
 
-    def __init__(self, k=16, epochs=60, lr=0.01, lam=0.05, alpha=0.6, seed=42):
+    def __init__(self, k=16, epochs=60, lr=0.01, lam=0.05, alpha=0.6, seed=42,
+                 social_mode="correct", cold_blend=0.0, cold_threshold=3):
         self.k, self.epochs, self.lr = k, epochs, lr
         self.lam, self.alpha, self.seed = lam, alpha, seed
+        self.social_mode = social_mode
+        self.cold_blend = float(cold_blend)
+        self.cold_threshold = int(cold_threshold)
 
     def fit(self, R, W):
         rng = np.random.default_rng(self.seed)
         n, m = R.shape
         self.P_ = rng.normal(0, 0.1, (n, self.k))
         self.Q_ = rng.normal(0, 0.1, (m, self.k))
+        W = np.asarray(W, dtype=np.float64)
         D = W.sum(axis=1)
+        train_counts = (R > 0).sum(axis=1)
+        # 初始化时 P 与邻居平均的距离（诊断用：判断训练把用户推近还是推远）
+        neighbor_init = (W @ self.P_) / (D[:, None] + 1e-9)
+        init_dist = np.linalg.norm(self.P_ - neighbor_init, axis=1)
+
         for _ in range(self.epochs):
             for i in range(n):
                 idx = np.where(R[i] > 0)[0]
@@ -93,11 +117,37 @@ class SocialMF:
                 # 社交正则: 让关系紧密的用户向量彼此靠近
                 if D[i] > 0:
                     diff = (W[i][:, None] * (self.P_[i] - self.P_)).sum(axis=0)
-                    self.P_[i] += self.lr * self.alpha * diff
+                    if self.social_mode == "legacy":
+                        # 基线旧实现（符号反、未按度归一化），仅用于复现对比
+                        self.P_[i] += self.lr * self.alpha * diff
+                    else:
+                        self.P_[i] -= self.lr * self.alpha * diff / (D[i] + 1e-9)
+
+        neighbor_avg = (W @ self.P_) / (D[:, None] + 1e-9)
+        final_dist = np.linalg.norm(self.P_ - neighbor_avg, axis=1)
+        cold_mask = train_counts < self.cold_threshold
+        # 有效用户向量：仅冷启动用户按冷启动融合系数向邻居均值靠拢
+        self.P_eff_ = self.P_.copy()
+        if self.cold_blend > 0 and cold_mask.any():
+            self.P_eff_[cold_mask] = ((1 - self.cold_blend) * self.P_[cold_mask]
+                                      + self.cold_blend * neighbor_avg[cold_mask])
+        self.train_counts_ = train_counts
+        self.neighbor_avg_ = neighbor_avg
+        self.diag_ = {
+            "social_mode": self.social_mode,
+            "cold_blend": self.cold_blend,
+            "cold_users": int(cold_mask.sum()),
+            "neighbor_dist_init_all": round(float(init_dist.mean()), 4),
+            "neighbor_dist_after_all": round(float(final_dist.mean()), 4),
+            "neighbor_dist_ratio_all": round(float(final_dist.mean() / (init_dist.mean() + 1e-12)), 4),
+            "neighbor_dist_init_cold": round(float(init_dist[cold_mask].mean()), 4) if cold_mask.any() else 0.0,
+            "neighbor_dist_after_cold": round(float(final_dist[cold_mask].mean()), 4) if cold_mask.any() else 0.0,
+            "neighbor_dist_ratio_cold": round(float(final_dist[cold_mask].mean() / (init_dist[cold_mask].mean() + 1e-12)), 4) if cold_mask.any() else 0.0,
+        }
         return self
 
     def score(self, R):
-        return self.P_ @ self.Q_.T
+        return self.P_eff_ @ self.Q_.T
 
 
 def precision_at_k(R_train, R_test, S, k=10):
