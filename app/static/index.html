@@ -8,80 +8,212 @@
 :root{--bg:#0f1216;--card:#171b21;--line:#262c35;--fg:#e6e9ef;--dim:#9aa4b2;--acc:#4c8dff;--ok:#3ecf8e;--warn:#f5a524;--bad:#f2555a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 header h1{font-size:17px;margin:0;font-weight:600}
 .badge{font-size:12px;color:var(--dim);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
-main{max-width:1080px;margin:0 auto;padding:22px;display:grid;gap:18px}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-section h2{font-size:14px;margin:0 0 12px;color:var(--dim);font-weight:600;letter-spacing:.04em}
+.tabs{display:flex;gap:8px;padding:12px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs button{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+.tabs button.active{background:var(--acc);border-color:var(--acc);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:18px 22px 40px}
+section.page{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+section.page.active{display:block}
+section.page h2{font-size:15px;margin:0 0 12px;color:var(--fg);font-weight:600}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-input,select{background:#0f1216;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:9px 11px;font-size:14px;flex:1;min-width:180px}
+input,select,textarea{background:#0f1216;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:9px 11px;font-size:14px;flex:1;min-width:160px;font-family:inherit}
+textarea{min-height:76px;resize:vertical}
 button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer}
 button.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
 .card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#12161b}
-.card .t{font-weight:600;margin-bottom:4px}
+.card .t{font-weight:600;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .card .m{font-size:12px;color:var(--dim)}
 .card .r{font-size:13px;margin-top:8px;color:#cfd6e2;border-left:2px solid var(--acc);padding-left:8px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
-th{color:var(--dim);font-weight:600}
-.tag{font-size:12px;padding:1px 7px;border-radius:6px;border:1px solid}
+.card ul{margin:6px 0 0 16px;padding:0;font-size:12px;color:var(--dim)}
+.tag{font-size:12px;padding:1px 7px;border-radius:6px;border:1px solid;white-space:nowrap}
 .tag.normal{color:var(--ok);border-color:var(--ok)}
 .tag.ad{color:var(--warn);border-color:var(--warn)}
 .tag.abuse,.tag.privacy{color:var(--bad);border-color:var(--bad)}
+.tag.new{color:var(--acc);border-color:var(--acc)}
 .muted{color:var(--dim);font-size:13px}
+.box{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#12161b;font-size:13px;min-height:20px;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600}
+.hint{font-size:12px;color:var(--dim);margin-top:8px}
+@media (max-width:640px){
+  main{padding:12px}
+  section.page{padding:12px}
+  header{padding:12px}
+  .tabs{padding:10px 12px}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+}
 </style>
 </head>
 <body>
 <header>
   <h1>校园社群推荐与审核平台</h1>
-  <span class="badge" id="stat">加载中</span>
+  <span class="badge" id="stat">加载中…</span>
 </header>
+<div class="tabs">
+  <button data-page="login" class="active">① 登录</button>
+  <button data-page="publish">② 发布审核</button>
+  <button data-page="rec">③ 推荐流</button>
+  <button data-page="audit">④ 审核记录</button>
+</div>
 <main>
-  <section>
+  <section class="page active" id="page-login">
     <h2>身份</h2>
     <div class="row">
-      <input id="uid" value="u0001" placeholder="用户编号 u0001"/>
+      <input id="uid" value="u0150" placeholder="用户编号，如 u0150"/>
       <button onclick="login()">进入社群</button>
-      <span class="muted" id="who"></span>
+      <span class="muted" id="who">未登录</span>
     </div>
+    <div class="hint">可用示例：<b>u0150</b>（10 条历史交互，适合演示推荐）；<b>u0001</b>（已看完全部 60 条内容，用于验证“不推荐已读”）；<b>u0320</b>（0 条交互，冷启动按热门推荐）。</div>
   </section>
 
-  <section>
-    <h2>发布内容（先审核，再进推荐池）</h2>
+  <section class="page" id="page-publish">
+    <h2>发布内容（先审核，通过后进入推荐池）</h2>
     <div class="row">
-      <input id="txt" placeholder="说点什么，例如：今晚七点图书馆自习，有人一起吗"/>
-      <button onclick="publish()">发布</button>
+      <select id="category" style="max-width:180px">
+        <option>课程资料</option><option>社团活动</option><option>二手交易</option>
+        <option>失物招领</option><option>讲座信息</option>
+      </select>
     </div>
-    <div id="auditBox" class="muted" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:10px">
+      <textarea id="txt" placeholder="例如：今晚七点图书馆三楼自习，有人一起吗"></textarea>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button onclick="publish()">提交审核并发布</button>
+      <span class="hint">空/不足 4 字会被拦截；含广告/辱骂/隐私内容审核后不发布。</span>
+    </div>
+    <div id="auditBox" class="box">审核结果将显示在这里（含证据片段与降级标识）。</div>
   </section>
 
-  <section>
-    <h2>推荐流</h2>
-    <div class="row" style="margin-bottom:12px">
-      <select id="k"><option>5</option><option selected>10</option><option>20</option></select>
+  <section class="page" id="page-rec">
+    <h2>推荐流（每条均附可核验理由）</h2>
+    <div class="row">
+      <span class="muted" id="recFor">当前用户：未登录</span>
+      <select id="k" style="max-width:110px">
+        <option value="5">5 条</option><option value="10" selected>10 条</option><option value="20">20 条</option>
+      </select>
       <button onclick="rec()">刷新推荐</button>
-      <span class="muted">每条推荐都附带可核验的理由</span>
     </div>
+    <div id="recMeta" class="hint"></div>
     <div class="cards" id="recs"></div>
   </section>
 
-  <section>
-    <h2>审核记录</h2>
-    <table><thead><tr><th>内容</th><th>标签</th><th>置信度</th><th>证据</th></tr></thead>
-    <tbody id="logs"></tbody></table>
+  <section class="page" id="page-audit">
+    <h2>审核记录（最新在前）</h2>
+    <div class="row"><button class="ghost" onclick="logs()">刷新记录</button></div>
+    <table>
+      <thead><tr><th>时间</th><th>内容</th><th>标签</th><th>置信度</th><th>证据片段</th><th>是否发布</th></tr></thead>
+      <tbody id="logs"></tbody>
+    </table>
   </section>
 </main>
 <script>
-const $=s=>document.querySelector(s);
-async function api(u,o){const r=await fetch(u,o);if(!r.ok)throw new Error((await r.json()).detail||r.status);return r.json();}
-async function stats(){const s=await api('/api/stats');$('#stat').textContent=`${s.users} 用户 · ${s.items} 内容 · ${s.interactions} 交互 · ${s.llm_model}`;}
-async function login(){const uid=$('#uid').value.trim();try{const r=await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:uid})});$('#who').textContent='当前：'+r.name;rec();}catch(e){alert(e.message);}}
-async function publish(){const t=$('#txt').value.trim();if(!t)return;try{const r=await api('/api/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});$('#auditBox').innerHTML=`审核结果 <span class="tag ${r.audit.label}">${r.audit.label}</span> 置信度 ${r.audit.confidence} · 证据「${r.audit.evidence}」 · ${r.published?'已发布':'已拦截'}`;$('#txt').value='';logs();}catch(e){alert(e.message);}}
-async function rec(){const uid=$('#uid').value.trim(),k=$('#k').value;try{const list=await api(`/api/recommend?user_id=${uid}&k=${k}`);$('#recs').innerHTML=list.length?list.map(x=>`<div class="card"><div class="t">${x.title}</div><div class="m">${x.category} · 分数 ${x.score}</div><div class="r">${x.reason}</div></div>`).join(''):'<div class="muted">暂无推荐</div>';}catch(e){$('#recs').innerHTML=`<div class="muted">${e.message}</div>`;}}
-async function logs(){const l=await api('/api/audit?limit=15');$('#logs').innerHTML=l.slice().reverse().map(x=>`<tr><td>${x.text.slice(0,26)}</td><td><span class="tag ${x.label}">${x.label}</span></td><td>${x.confidence}</td><td class="muted">${x.evidence}</td></tr>`).join('');}
-stats();logs();setInterval(stats,15000);
+const state = { uid: "u0150", name: "" };
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = (v, d) => (v == null || v === "") ? "-" : Number(v).toFixed(d);
+
+async function api(u, opt) {
+  const r = await fetch(u, opt);
+  let data = null;
+  const text = await r.text();
+  try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+  if (!r.ok) {
+    const msg = data && data.detail ? data.detail : ("HTTP " + r.status);
+    throw new Error(typeof msg === "string" ? msg : JSON.stringify(msg));
+  }
+  return data;
+}
+function showPage(name) {
+  document.querySelectorAll("section.page").forEach(el => el.classList.remove("active"));
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+  $("#page-" + name).classList.add("active");
+  document.querySelector(`.tabs button[data-page="${name}"]`).classList.add("active");
+}
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => showPage(b.dataset.page)));
+
+async function stats() {
+  try {
+    const s = await api("/api/stats");
+    $("#stat").textContent = `${s.users} 用户 · ${s.items} 内容(含新发布 ${s.published_items}) · ${s.interactions} 交互 · ${s.llm_backend}/${s.llm_model} · 缓存 ${s.cache_size}`;
+  } catch (e) { $("#stat").textContent = "统计加载失败：" + e.message; }
+}
+async function login() {
+  const uid = $("#uid").value.trim();
+  try {
+    const r = await api("/api/login", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({user_id: uid})});
+    state.uid = r.user_id; state.name = r.name;
+    $("#who").textContent = "当前：" + r.name + "（" + r.user_id + "）";
+    $("#recFor").textContent = "当前用户：" + r.name + "（" + r.user_id + "）";
+    showPage("rec");
+    await rec();
+    await logs();
+  } catch (e) { $("#who").textContent = "登录失败：" + e.message; }
+}
+async function publish() {
+  const text = $("#txt").value.trim();
+  const category = $("#category").value;
+  if (!text) { $("#auditBox").textContent = "请输入要发布的内容"; return; }
+  try {
+    const r = await api("/api/publish", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({text: text, category: category, user_id: state.uid})});
+    const a = r.audit;
+    const extra = r.item ? ` · 已进入推荐池：${r.item.item_id}（${esc(r.item.category)}）` : " · 未进入推荐池";
+    $("#auditBox").innerHTML = `审核结果：<span class="tag ${esc(a.label)}">${esc(a.label)}</span>`
+      + ` · 置信度 ${num(a.confidence, 3)} · 证据「${esc(a.evidence || "（无）")}」`
+      + ` · 后端 ${esc(a.backend)} · 尝试次数 ${a.attempts} · 降级 ${a.degraded ? "是" : "否"}`
+      + esc(extra);
+    if (r.published) { $("#txt").value = ""; }
+    await logs(); await stats();
+  } catch (e) { $("#auditBox").textContent = "发布失败：" + e.message; }
+}
+async function rec() {
+  const uid = state.uid || $("#uid").value.trim();
+  const k = $("#k").value;
+  const box = $("#recs");
+  box.innerHTML = '<div class="muted">加载中…</div>';
+  try {
+    const data = await api(`/api/recommend?user_id=${encodeURIComponent(uid)}&k=${encodeURIComponent(k)}`);
+    const items = data.items || [];
+    $("#recMeta").textContent = `共 ${items.length} 条 · ${data.cached ? "缓存命中" : "实时计算"} · 耗时 ${num(data.elapsed_ms, 3)} ms`;
+    if (!items.length) {
+      box.innerHTML = '<div class="muted">暂无可推荐内容：该用户已看完全部内容（或暂无已审核发布的新内容）。</div>';
+      return;
+    }
+    box.innerHTML = items.map(it => {
+      const basis = (it.reason_detail && it.reason_detail.basis) || [];
+      const basisHtml = basis.length ? `<ul>${basis.map(b => `<li>${esc(b.text || "")}</li>`).join("")}</ul>` : "";
+      return `<div class="card">
+        <div class="t"><span>${esc(it.title)}</span>${it.is_new ? '<span class="tag new">新发布</span>' : ''}</div>
+        <div class="m">${esc(it.item_id)} · ${esc(it.category)} · 分数 ${num(it.score, 4)}</div>
+        <div class="r">${esc(it.reason)}${basisHtml}</div>
+      </div>`;
+    }).join("");
+  } catch (e) {
+    $("#recMeta").textContent = "";
+    box.innerHTML = `<div class="muted">推荐加载失败：${esc(e.message)}</div>`;
+  }
+}
+async function logs() {
+  try {
+    const list = await api("/api/audit?limit=20");
+    $("#logs").innerHTML = list.length ? list.map(x => `<tr>
+      <td>${esc(x.ts || "")}</td>
+      <td>${esc((x.text || "").slice(0, 40))}</td>
+      <td><span class="tag ${esc(x.label)}">${esc(x.label)}</span></td>
+      <td>${num(x.confidence, 3)}</td>
+      <td class="muted">${esc(x.evidence || "（无）")}</td>
+      <td>${x.published ? "已发布" : "拦截"}</td>
+    </tr>`).join("") : '<tr><td colspan="6" class="muted">暂无审核记录</td></tr>';
+  } catch (e) {
+    $("#logs").innerHTML = `<tr><td colspan="6" class="muted">审核记录加载失败：${esc(e.message)}</td></tr>`;
+  }
+}
+stats(); logs(); setInterval(stats, 15000);
 </script>
 </body>
 </html>
