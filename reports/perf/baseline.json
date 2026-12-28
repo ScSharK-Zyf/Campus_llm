@@ -1,0 +1,38 @@
+{
+  "tag": "baseline(优化前)",
+  "meta": {
+    "script": "experiments/bench_api.py",
+    "client": "fastapi TestClient(in-process)",
+    "n_requests_cold": 120,
+    "n_requests_mixed": 300,
+    "torch": "无",
+    "note": "单机同进程相对对比；关注优化前后同脚本的差值与分解"
+  },
+  "scenarios": {
+    "cold_unique": {
+      "n": 120,
+      "mean": 2.1885,
+      "p50": 2.0872,
+      "p95": 3.1069,
+      "p99": 3.4098,
+      "max": 3.8203
+    },
+    "warm_repeat": {
+      "n": 120,
+      "mean": 1.4062,
+      "p50": 1.3055,
+      "p95": 2.1491,
+      "p99": 2.4751,
+      "max": 2.6105
+    },
+    "mixed_traffic": {
+      "n": 300,
+      "mean": 1.9449,
+      "p50": 1.8361,
+      "p95": 2.8172,
+      "p99": 3.3554,
+      "max": 24.2299
+    }
+  },
+  "batch": null
+}
